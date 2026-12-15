@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>פיזיקה לבגרות</title>
+<meta name="claude:search" content="אתר בעברית לתרגול פיזיקה לבגרות. מסך בית עם נושאים: חוקי ניוטון, וקינמטיקה עם ארבעה חלונות (תנועה בקו ישר, נפילה חופשית, זריקה אופקית וזריקה בזווית). שאלות רב־סעיפיות עם תרשימים ופתרון צעד אחר צעד. שמות אחרים: מכניקה, דינמיקה, תרגול בגרות.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f1fb;--card:#fff;--ink:#1d1a3a;--mut:#615d85;--line:#e3dff5;--p1:#5b3df5;--p2:#9b5cff;
+--easy:#12a672;--easyb:#dcf5ea;--mid:#e58a00;--midb:#fff0d4;--hard:#e0425c;--hardb:#fde3e8;--sol:#f0edff;
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12102a;--card:#1c1940;--ink:#efedff;--mut:#a9a5d1;--line:#2d2a5c;
+--easyb:#10382c;--midb:#3d2d0d;--hardb:#3d1520;--sol:#262253;--easy:#3ddba0;--mid:#ffb84a;--hard:#ff7a90;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12102a;--card:#1c1940;--ink:#efedff;--mut:#a9a5d1;--line:#2d2a5c;
+--easyb:#10382c;--midb:#3d2d0d;--hardb:#3d1520;--sol:#262253;--easy:#3ddba0;--mid:#ffb84a;--hard:#ff7a90;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Heebo",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:1.05rem;line-height:1.65}
+.wrap{max-width:780px;margin:0 auto;padding:18px 18px 70px}
+h1,h2,h3,p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0}
+button:focus-visible{outline:3px solid var(--p2);outline-offset:3px}
+var{font-style:normal;direction:ltr;unicode-bidi:isolate;display:inline-block;font-weight:700}
+.hero{position:relative;overflow:hidden;border-radius:26px;padding:34px 26px 30px;color:#fff;
+background:linear-gradient(135deg,#4527d8 0%,#7a46ff 55%,#c06bff 100%);box-shadow:0 18px 40px -16px rgba(91,61,245,.6)}
+.hero:before,.hero:after{content:"";position:absolute;border:2px solid rgba(255,255,255,.22);border-radius:50%}
+.hero:before{width:300px;height:300px;left:-90px;top:-110px}
+.hero:after{width:190px;height:190px;left:-35px;top:-55px;border-color:rgba(255,255,255,.35)}
+.hero .orb{position:absolute;left:46px;top:42px;width:26px;height:26px;border-radius:50%;background:#ffd23f;box-shadow:0 0 24px #ffd23f}
+.hero small{display:inline-block;background:rgba(255,255,255,.2);padding:3px 14px;border-radius:99px;font-weight:700;font-size:.9rem;margin-bottom:14px}
+.hero h1{font-size:clamp(2rem,7.5vw,3.2rem);font-weight:900;line-height:1.15;position:relative}
+.hero p{margin-top:10px;max-width:30ch;opacity:.92;position:relative}
+.stats{display:flex;gap:10px;margin:16px 0 22px}
+.stat{flex:1;background:var(--card);border-radius:16px;padding:12px;text-align:center;border:1px solid var(--line)}
+.stat b{display:block;font-size:1.6rem;font-weight:900;color:var(--p1)}
+.stat span{font-size:.85rem;color:var(--mut)}
+@media (prefers-color-scheme:dark){.stat b{color:#b9a4ff}}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.big{background:linear-gradient(135deg,var(--p1),var(--p2));color:#fff;font-weight:700;border-radius:99px;padding:11px 22px;box-shadow:0 8px 18px -8px rgba(91,61,245,.8)}
+.big[aria-expanded="true"]{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 2px var(--p1)}
+.laws{display:grid;gap:10px;margin-bottom:20px}
+.laws[hidden]{display:none}
+.law{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.law h3{font-size:1.1rem;font-weight:700;margin-bottom:4px}
+.law p{color:var(--mut);font-size:.98rem}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:var(--card);padding:6px;border-radius:18px;border:1px solid var(--line);margin-bottom:18px}
+.tab{background:transparent;border-radius:13px;padding:12px 4px;font-weight:700;color:var(--mut);line-height:1.3}.tab b{display:block;font-size:1.15rem}.tab small{display:block;font-weight:400;font-size:.8rem}
+.tab[aria-selected="true"]{color:#fff}
+.tab[data-l="easy"][aria-selected="true"]{background:var(--easy)}
+.tab[data-l="mid"][aria-selected="true"]{background:var(--mid)}
+.tab[data-l="hard"][aria-selected="true"]{background:var(--hard)}
+.list{display:grid;gap:14px}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 10px 24px -18px rgba(40,20,120,.5)}
+.ex .n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:11px;font-weight:900;margin-bottom:10px}
+.easy .n{background:var(--easyb);color:var(--easy)}.mid .n{background:var(--midb);color:var(--mid)}.hard .n{background:var(--hardb);color:var(--hard)}
+.ex p.q{font-size:1.08rem}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.sm{background:var(--sol);border-radius:12px;padding:8px 16px;font-weight:700;font-size:.95rem}
+.sm[aria-expanded="true"]{background:var(--p1);color:#fff}
+.sol{margin-top:12px;background:var(--sol);border-radius:14px;padding:12px 16px;font-size:1rem}
+.sol[hidden]{display:none}
+.sol b.a{color:var(--easy)}
+.sol ol{margin:6px 0 0;padding-inline-start:20px;color:var(--mut)}
+.note{text-align:center;color:var(--mut);margin-top:26px;font-size:.92rem}
+.fig{margin-top:12px;background:var(--sol);border-radius:16px;padding:8px;color:var(--ink)}.fig svg{width:100%;height:auto;display:block;max-height:300px}.mk{margin-top:12px}.mk>p{font-weight:700;font-size:.95rem;margin-bottom:8px}.mk .res{margin-top:10px;font-weight:700;font-size:.98rem}.chip{background:var(--card);border:2px solid var(--line);border-radius:99px;padding:6px 14px;margin:0 0 8px 8px;font-size:.92rem}.chip[aria-pressed="true"]{border-color:var(--p1);background:var(--sol);font-weight:700}.chip.ok{border-color:var(--easy);background:var(--easyb)}.chip.bad{border-color:var(--hard);background:var(--hardb)}.chip.miss{border:2px dashed var(--easy)}
+.tabs{grid-template-columns:repeat(2,1fr)}
+.tab[data-l="adv"][aria-selected="true"]{background:var(--hard)}
+.tab[data-l="bag"][aria-selected="true"]{background:var(--p1)}
+.bag .n{background:var(--sol);color:var(--p1)}
+.part{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.lv{display:inline-block;font-size:.78rem;font-weight:700;padding:1px 10px;border-radius:99px;margin-inline-end:4px}
+.lv.easy{background:var(--easyb);color:var(--easy)}.lv.mid{background:var(--midb);color:var(--mid)}.lv.hard{background:var(--hardb);color:var(--hard)}
+.home[hidden],#topic[hidden]{display:none}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:20px}
+.tile{display:flex;flex-direction:column;gap:6px;min-height:160px;text-align:right;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 16px;box-shadow:0 10px 24px -18px rgba(40,20,120,.5);transition:transform .15s}
+.tile .ic{font-size:2rem;line-height:1}.tile b{font-size:1.15rem;font-weight:900}.tile span{color:var(--mut);font-size:.9rem;line-height:1.4}
+.tile.on{border:2px solid var(--p1)}.tile.on:hover{transform:translateY(-3px)}
+.tile[disabled]{opacity:.55;cursor:default}
+.soon{margin-top:auto;align-self:flex-start;background:var(--sol);border-radius:99px;padding:1px 12px;font-size:.78rem;font-weight:700}
+.back{background:var(--sol);border-radius:99px;padding:8px 18px;font-weight:700;margin-bottom:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<section class="home" id="home">
+<header class="hero"><span class="orb"></span><small>פיזיקה לבגרות</small><h1>בחרו נושא</h1><p>תרגול לפי נושאים, עם תרשימים ופתרון צעד אחר צעד.</p></header>
+<div class="grid">
+<button class="tile on" id="gn"><span class="ic">🍎</span><b>חוקי ניוטון</b><span>8 שאלות רב־סעיפיות עם תרשימים</span></button>
+<button class="tile on" id="gk"><span class="ic">🏃</span><b>קינמטיקה</b><span>4 חלונות: תנועה, נפילה חופשית, זריקה אופקית וזריקה בזווית</span></button>
+<button class="tile" disabled><span class="ic">⚡</span><b>עבודה ואנרגיה</b><span>שימור אנרגיה והספק</span><span class="soon">בקרוב</span></button>
+<button class="tile" disabled><span class="ic">💥</span><b>תנע והתנגשויות</b><span>שימור תנע ודחף</span><span class="soon">בקרוב</span></button>
+<button class="tile" disabled><span class="ic">🌀</span><b>תנועה מעגלית</b><span>כוח צנטריפטלי וכבידה</span><span class="soon">בקרוב</span></button>
+<button class="tile" disabled><span class="ic">🔌</span><b>חשמל</b><span>מעגלים וחוק אוהם</span><span class="soon">בקרוב</span></button>
+</div></section>
+<div id="topic" hidden>
+<button class="back" id="bk">→ חזרה למסך הבית</button>
+<header class="hero"><span class="orb"></span><small>פיזיקה לבגרות</small>
+<h1>חוקי ניוטון</h1><p>שאלות רב־סעיפיות ברמת בגרות, עם תרשימים, פתרון והסבר צעד אחר צעד.</p></header>
+
+<div class="bar"><button class="big" id="ht" aria-expanded="false" aria-controls="laws">לא מבין? הסבר על החוקים</button></div>
+<section class="laws" id="laws" hidden>
+<div class="law"><h3>החוק הראשון – התמדה</h3><p>גוף שהכוח השקול עליו הוא אפס נשאר במנוחה, או נע במהירות קבועה בקו ישר.</p></div>
+<div class="law"><h3>החוק השני – <var>F = m·a</var></h3><p>הכוח השקול שווה למסה כפול התאוצה. כוח גדול יותר נותן תאוצה גדולה יותר, ומסה גדולה יותר נותנת תאוצה קטנה יותר. הכוחות נמדדים בניוטון, המסה בק״ג והתאוצה ב־<var>m/s²</var>.</p></div>
+<div class="law"><h3>החוק השלישי – פעולה ותגובה</h3><p>כשגוף א׳ מפעיל כוח על גוף ב׳, גוף ב׳ מפעיל על גוף א׳ כוח שווה בגודל ומנוגד בכיוון. שני הכוחות פועלים על גופים שונים.</p></div>
+<div class="law"><h3>טיפ לפתרון</h3><p>ציירו את הגוף, סמנו את כל הכוחות, בחרו כיוון חיובי וכתבו <var>ΣF = m·a</var>. בכל התרגילים: <var>g = 10 m/s²</var>.</p></div>
+</section>
+<div class="tabs" role="tablist" aria-label="סוג שאלות">
+<button class="tab" role="tab" data-l="bag" aria-selected="true"><b>שאלות בגרות</b><small>5 שאלות · 3 סעיפים ומעלה</small></button>
+<button class="tab" role="tab" data-l="adv" aria-selected="false"><b>מאתגרות</b><small>3 שאלות ברמה גבוהה</small></button></div>
+<div class="list" id="list"></div>
+<p class="note">בכל התרגילים מזניחים התנגדות אוויר, אלא אם נכתב אחרת.</p>
+</div>
+<section class="home" id="kin" hidden>
+<button class="back" id="kb">→ חזרה למסך הבית</button>
+<header class="hero"><span class="orb"></span><small>קינמטיקה</small><h1>בחרו חלון</h1><p>שאלות רב־סעיפיות עם תרשימים, <var>g = 10 m/s²</var> והזנחת התנגדות אוויר.</p></header>
+<div class="grid" id="kg"></div></section>
+<section id="kq" hidden><button class="back" id="kqb">→ חזרה לקינמטיקה</button><h2 id="kt" style="margin-bottom:14px"></h2><div class="list" id="kl"></div></section>
+</div>
+<script>
+var D={
+bag:[
+["גוף <var>A</var> שמסתו <var>3 kg</var> מונח על שולחן אופקי, ומקדם החיכוך הקינטי בינו לבין השולחן הוא <var>0.2</var>. הגוף מחובר בחוט קל דרך גלגלת חלקה בקצה השולחן לגוף <var>B</var> שמסתו <var>2 kg</var> התלוי אנכית. משחררים את המערכת ממנוחה, והחוט נשאר מתוח.",[
+["חשבו את כוח החיכוך ואת תאוצת המערכת.","easy","<var>f = 6 N</var>, <var>a = 2.8 m/s²</var>",["<var>N = m_A·g = 30 N</var>, ולכן <var>f = μN = 0.2·30 = 6 N</var>","לכל המערכת: <var>m_B·g − f = (m_A+m_B)·a</var>","<var>20 − 6 = 5a</var>, ולכן <var>a = 2.8</var>"]],
+["חשבו את המתיחות בחוט.","mid","<var>T = 14.4 N</var>",["על <var>B</var> (כיוון חיובי למטה): <var>m_B·g − T = m_B·a</var>","<var>20 − T = 2·2.8</var>, ולכן <var>T = 14.4 N</var>","בדיקה על <var>A</var>: <var>T − f = 3·2.8 = 8.4</var>, ואכן <var>T = 14.4 N</var>"]],
+["גוף <var>B</var> יורד <var>1.4 m</var> ופוגע ברצפה, והחוט נעשה רפוי. כמה רחוק יחליק גוף <var>A</var> עוד עד לעצירה (השולחן ארוך מספיק)?","hard","<var>1.96 m</var>",["מהירות ברגע הפגיעה: <var>v² = 2·a·d = 2·2.8·1.4 = 7.84</var>, ולכן <var>v = 2.8 m/s</var>","אחרי הפגיעה רק החיכוך פועל על <var>A</var>: <var>a = μ·g = 2 m/s²</var> (האטה)","<var>d = v²/(2a) = 7.84/4 = 1.96 m</var>"]],
+["הביעו את תאוצת המערכת באמצעות <var>m_A</var>, <var>m_B</var>, <var>μ</var> ו־<var>g</var>, ומצאו מהו היחס המינימלי <var>m_B/m_A</var> שבו המערכת מתחילה לנוע (הניחו שמקדם החיכוך הסטטי שווה לקינטי).","mid","<var>a = (m_B − μ·m_A)·g/(m_A + m_B)</var>, והיחס המינימלי <var>m_B/m_A > 0.2</var>",["<var>m_B·g − μ·m_A·g = (m_A+m_B)·a</var>","המערכת נעה רק אם <var>a > 0</var>, כלומר <var>m_B > μ·m_A</var>","<var>m_B/m_A > μ = 0.2</var>"]]]],
+["אדם שמסתו <var>60 kg</var> עומד על משקל בתוך מעלית. המעלית יוצאת ממנוחה ועולה בתאוצה <var>2 m/s²</var> במשך <var>3 s</var>, ממשיכה במהירות קבועה <var>4 s</var>, ואז מאטה בתאוצה <var>1.5 m/s²</var> עד לעצירה.",[
+["מה מראה המשקל בכל אחד משלושת שלבי התנועה?","easy","<var>720 N</var>, <var>600 N</var>, <var>510 N</var>",["כיוון חיובי למעלה: <var>N − mg = m·a</var>","האצה כלפי מעלה: <var>N = 60·(10+2) = 720 N</var>","מהירות קבועה: <var>a = 0</var>, ולכן <var>N = 600 N</var>","האטה בעלייה (תאוצה כלפי מטה): <var>N = 60·(10−1.5) = 510 N</var>"]],
+["מהו הגובה הכולל שעלתה המעלית?","mid","<var>45 m</var>",["שלב ראשון: <var>d₁ = ½·2·3² = 9 m</var>, ומהירות בסופו <var>v = 2·3 = 6 m/s</var>","שלב שני: <var>d₂ = 6·4 = 24 m</var>","שלב שלישי: זמן האטה <var>6/1.5 = 4 s</var>, ו־<var>d₃ = 6·4/2 = 12 m</var>","<var>9 + 24 + 12 = 45 m</var>"]],
+["מסת המעלית ללא האדם היא <var>540 kg</var>. חשבו את המתיחות בכבל בשלב הראשון ואת הכוח שהאדם מפעיל על הרצפה. איזה חוק ניוטון קובע את גודלו של הכוח השני?","hard","<var>T = 7200 N</var>, והאדם מפעיל <var>720 N</var> כלפי מטה (החוק השלישי)",["מערכת אדם ומעלית: מסה <var>600 kg</var>","<var>T − 600·10 = 600·2</var>, ולכן <var>T = 7200 N</var>","הרצפה מפעילה על האדם <var>720 N</var> כלפי מעלה, ולפי החוק השלישי האדם מפעיל על הרצפה <var>720 N</var> כלפי מטה"]],
+["הוכיחו שבשלב ההאטה קריאת המשקל קטנה ממשקלו של האדם. מהי תאוצת ההאטה המקסימלית שבה האדם עדיין נשאר במגע עם הרצפה, ומה תראה אז הקריאה?","mid","<var>510 N < 600 N</var>; תאוצה מקסימלית <var>10 m/s²</var>, והקריאה <var>0</var>",["בשלב ההאטה התאוצה כלפי מטה: <var>N = m(g − a) = 510 N</var>, וזה קטן מ־<var>mg = 600 N</var>","האדם נשאר במגע כל עוד <var>N ≥ 0</var>, כלומר <var>a ≤ g</var>","בתאוצה <var>10 m/s²</var> כלפי מטה <var>N = 0</var>"]]]],
+["גוף שמסתו <var>4 kg</var> נזרק במהירות <var>10 m/s</var> במעלה מדרון בזווית <var>37°</var> (<var>sin37° = 0.6</var>, <var>cos37° = 0.8</var>). מקדם החיכוך הקינטי הוא <var>0.5</var> והסטטי <var>0.6</var>.",[
+["חשבו את הכוח הנורמלי ואת כוח החיכוך הקינטי.","easy","<var>N = 32 N</var>, <var>f = 16 N</var>",["ניצב למדרון אין תאוצה: <var>N = mg·cos37° = 40·0.8 = 32 N</var>","<var>f = μ·N = 0.5·32 = 16 N</var>"]],
+["מהי תאוצת הגוף בעלייה, ומה המרחק שיעבור במעלה המדרון עד לעצירה רגעית?","mid","<var>a = 10 m/s²</var> (האטה), <var>d = 5 m</var>",["בעלייה הכובד והחיכוך פועלים במורד: <var>mg·sin37° + f = 24 + 16 = 40 N</var>","<var>a = 40/4 = 10 m/s²</var>","<var>d = v²/(2a) = 100/20 = 5 m</var>"]],
+["האם הגוף יישאר במנוחה בנקודה הגבוהה או יחליק חזרה? נמקו בחישוב.","mid","יחליק חזרה, כי <var>24 N > 19.2 N</var>",["רכיב הכובד במורד: <var>mg·sin37° = 24 N</var>","חיכוך סטטי מקסימלי: <var>μ_s·N = 0.6·32 = 19.2 N</var>","<var>24 > 19.2</var>, ולכן החיכוך הסטטי לא מספיק והגוף מחליק חזרה"]],
+["מהי מהירות הגוף כשהוא חוזר לנקודת הזריקה, וכמה זמן עבר מרגע הזריקה?","hard","<var>v ≈ 4.5 m/s</var>, <var>t ≈ 3.2 s</var>",["בירידה החיכוך פועל במעלה: <var>a = (24 − 16)/4 = 2 m/s²</var>","<var>v² = 2·a·d = 2·2·5 = 20</var>, ולכן <var>v ≈ 4.5 m/s</var>","זמן עלייה: <var>10/10 = 1 s</var>. זמן ירידה: <var>5 = ½·2·t²</var>, ולכן <var>t = √5 ≈ 2.2 s</var>","סך הכול <var>t ≈ 3.2 s</var>"]],
+["מהו מקדם החיכוך הסטטי הגדול ביותר שעבורו הגוף עדיין יחליק חזרה במורד המדרון? הביעו באמצעות הזווית.","mid","<var>μ_s < tan37° = 0.75</var>",["הגוף מחליק אם <var>mg·sinθ > μ_s·mg·cosθ</var>","<var>μ_s < tanθ = 0.6/0.8 = 0.75</var>"]]]],
+["גוף <var>A</var> שמסתו <var>2 kg</var> מונח על גוף <var>B</var> שמסתו <var>3 kg</var>, ו־<var>B</var> מונח על משטח אופקי חלק. מקדם החיכוך הסטטי בין <var>A</var> ל־<var>B</var> הוא <var>0.4</var> והקינטי <var>0.3</var>. מפעילים על <var>B</var> כוח אופקי <var>F</var>.",[
+["מהו הכוח המקסימלי <var>F</var> שבו <var>A</var> עדיין לא מחליק על <var>B</var>?","mid","<var>F = 20 N</var>",["החיכוך הסטטי הוא הכוח היחיד שמאיץ את <var>A</var>: <var>a_max = μ_s·g = 4 m/s²</var>","בלי החלקה שני הגופים נעים יחד: <var>F = (2+3)·4 = 20 N</var>"]],
+["מפעילים <var>F = 30 N</var>. חשבו את תאוצת כל אחד מהגופים.","hard","<var>a_A = 3 m/s²</var>, <var>a_B = 8 m/s²</var>",["<var>30 > 20</var>, לכן <var>A</var> מחליק והחיכוך קינטי: <var>f = 0.3·20 = 6 N</var>","על <var>A</var>: <var>a_A = 6/2 = 3 m/s²</var>","על <var>B</var> החיכוך פועל לאחור (חוק שלישי): <var>a_B = (30 − 6)/3 = 8 m/s²</var>"]],
+["גוף <var>A</var> נמצא במרחק <var>1.5 m</var> מהקצה האחורי של <var>B</var>. אחרי כמה זמן הוא ייפול מהקצה הזה?","hard","<var>t ≈ 0.77 s</var>",["התאוצה היחסית של <var>B</var> ביחס ל־<var>A</var>: <var>8 − 3 = 5 m/s²</var>","<var>1.5 = ½·5·t²</var>, ולכן <var>t² = 0.6</var>","<var>t ≈ 0.77 s</var>"]]]],
+["שלושה גופים, <var>m₁ = 1 kg</var>, <var>m₂ = 2 kg</var> ו־<var>m₃ = 3 kg</var>, מונחים בשורה על משטח אופקי חלק. <var>m₁</var> ו־<var>m₂</var> מחוברים בחוט ראשון, ו־<var>m₂</var> ו־<var>m₃</var> בחוט שני (שניהם קלים). מושכים את <var>m₃</var> בכוח אופקי <var>F = 24 N</var> לכיוון הרחוק משני האחרים.",[
+["חשבו את התאוצה ואת המתיחות בכל אחד מהחוטים.","mid","<var>a = 4 m/s²</var>, <var>T₁ = 4 N</var>, <var>T₂ = 12 N</var>",["<var>a = F/(m₁+m₂+m₃) = 24/6 = 4</var>","החוט הראשון מאיץ רק את <var>m₁</var>: <var>T₁ = 1·4 = 4 N</var>","החוט השני מאיץ את <var>m₁</var> ו־<var>m₂</var>: <var>T₂ = 3·4 = 12 N</var>"]],
+["החוט השני נקרע במתיחות של <var>9 N</var> ומעלה. מהו הכוח המקסימלי <var>F</var> שאפשר להפעיל בלי שהחוט ייקרע, ומהי אז המתיחות בחוט הראשון?","hard","<var>F = 18 N</var>, <var>T₁ = 3 N</var>",["<var>T₂ = (m₁+m₂)·a ≤ 9</var>, ולכן <var>a ≤ 3 m/s²</var>","<var>F = 6·3 = 18 N</var>","<var>T₁ = m₁·a = 1·3 = 3 N</var>"]],
+["מפעילים <var>F = 24 N</var> והחוט השני נקרע. מהי תאוצת כל אחד מהגופים מיד אחרי הקריעה, ומהי המתיחות בחוט הראשון?","mid","<var>a₃ = 8 m/s²</var>, <var>a₁ = a₂ = 0</var>, <var>T₁ = 0</var>",["על <var>m₃</var> פועל רק <var>F</var>: <var>a₃ = 24/3 = 8 m/s²</var>","על <var>m₁</var> ו־<var>m₂</var> לא פועל כוח אופקי, ולכן הם ממשיכים במהירותם: <var>a = 0</var>","כדי שלא תהיה תאוצה על <var>m₁</var>: <var>T₁ = m₁·a = 0</var>"]]]]],
+adv:[
+["גוף <var>A</var> שמסתו <var>4 kg</var> מונח על מדרון בזווית <var>37°</var> (<var>sin37° = 0.6</var>, <var>cos37° = 0.8</var>) שמקדם החיכוך הקינטי שלו <var>0.25</var>. הגוף מחובר בחוט קל דרך גלגלת חלקה בראש המדרון לגוף <var>B</var> שמסתו <var>5 kg</var> התלוי אנכית. משחררים את המערכת ממנוחה.",[
+["הראו שהמערכת אכן נעה, וחשבו את תאוצתה.","mid","<var>a = 2 m/s²</var>",["כוח הכובד על <var>B</var> הוא <var>50 N</var>. מנגד, רכיב הכובד של <var>A</var> לאורך המדרון הוא <var>24 N</var>, והחיכוך <var>0.25·32 = 8 N</var>","<var>50 > 24 + 8</var>, לכן <var>B</var> יורד ו־<var>A</var> עולה","<var>50 − 24 − 8 = (4+5)·a</var>, ולכן <var>a = 2 m/s²</var>"]],
+["חשבו את המתיחות בחוט.","mid","<var>T = 40 N</var>",["על <var>B</var>: <var>50 − T = 5·2</var>, ולכן <var>T = 40 N</var>","בדיקה על <var>A</var>: <var>T − 24 − 8 = 4·2</var>, ואכן <var>T = 40 N</var>"]],
+["אחרי <var>1.5 s</var> החוט נקרע. מהי מהירות <var>A</var> ברגע הקריעה, וכמה רחוק יעלה עוד במעלה המדרון עד לעצירה?","mid","<var>v = 3 m/s</var>, <var>d ≈ 0.56 m</var>",["<var>v = a·t = 2·1.5 = 3 m/s</var>","אחרי הקריעה הכובד והחיכוך פועלים במורד: <var>a = 6 + 2 = 8 m/s²</var>","<var>d = v²/(2a) = 9/16 ≈ 0.56 m</var>"]],
+["מהי מהירות <var>A</var> כשהוא חוזר לנקודה שבה נקרע החוט?","mid","<var>v ≈ 2.1 m/s</var>",["הגוף יחליק חזרה כי <var>tan37° = 0.75 > 0.25</var> (בהנחה שהסטטי שווה לקינטי)","בירידה החיכוך פועל במעלה: <var>a = 6 − 2 = 4 m/s²</var>","<var>v² = 2·4·(9/16) = 4.5</var>, ולכן <var>v ≈ 2.1 m/s</var>"]]]],
+["על שולחן חלק מונח גוף <var>A</var> שמסתו <var>2 kg</var>
